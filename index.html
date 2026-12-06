@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang KelasMU</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--navy:#183E6D;--green:#39B44A;--bg:#F4F7FA;--card:#fff;--text:#14243A;--muted:#5B6B7F;--line:#DDE5EE;--free-bg:#E6F6E9;--free-tx:#1D7A2B;--busy-bg:#E4ECF6;--busy-tx:#183E6D;--head:#183E6D;--head-tx:#fff;--btn:#183E6D;--btn-tx:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1826;--card:#16253A;--text:#E8EEF6;--muted:#9DB0C6;--line:#27405F;--free-bg:#173A21;--free-tx:#6FD67E;--busy-bg:#1F3A5E;--busy-tx:#A9C8EE;--head:#0F2B4D;--btn:#39B44A;--btn-tx:#07210D}}
+:root[data-theme="dark"]{--bg:#0E1826;--card:#16253A;--text:#E8EEF6;--muted:#9DB0C6;--line:#27405F;--free-bg:#173A21;--free-tx:#6FD67E;--busy-bg:#1F3A5E;--busy-tx:#A9C8EE;--head:#0F2B4D;--btn:#39B44A;--btn-tx:#07210D}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--head);color:var(--head-tx);padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:4px solid var(--green)}
+.logo{background:#fff;border-radius:10px;padding:6px 10px;display:flex}.logo img{height:40px;display:block}
+header h1{margin:0;font-size:20px;font-weight:800}header p{margin:0;font-size:13px;opacity:.85}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+select,input,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer;background:var(--btn);color:var(--btn-tx)}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:500;padding:6px 14px;min-height:36px;border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.sum{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 8px;font-weight:700}
+.sum span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.sum .f::before{background:var(--green)}.sum .b::before{background:var(--navy)}.sum .p::before{background:#E0A526}.room.part{border-left-color:#E0A526}.part .tag{background:#FCEFCF;color:#7A5300}
+h2{font-size:17px;margin:24px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.room{text-align:left;background:var(--card);color:var(--text);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:10px;padding:12px;font-weight:400;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.room.busy{border-left-color:var(--navy)}
+.room b{font-size:16px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--free-bg);color:var(--free-tx)}
+.busy .tag{background:var(--busy-bg);color:var(--busy-tx)}
+.room small{color:var(--muted);line-height:1.35}
+.empty{color:var(--muted);padding:12px 0}
+.live{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--free-tx);background:var(--free-bg);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+.lv{font-size:12px;font-weight:700;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}.lv.f{color:var(--free-tx)}.lv.b{color:var(--busy-tx)}
+@media(prefers-reduced-motion:no-preference){.dot{animation:p 2s infinite}@keyframes p{50%{opacity:.35}}}
+.my{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+.my div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.my div:last-child{border:0}
+.ov{position:fixed;inset:0;background:rgba(8,18,32,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:14px;padding:20px;width:100%;max-width:420px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.modal h3{margin:0}.row{display:flex;gap:10px}.row label{flex:1}
+.msg{font-size:14px;min-height:20px;color:#C0392B;font-weight:500}.msg.ok{color:var(--free-tx)}
+.acts{display:flex;gap:10px;justify-content:flex-end}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(prefers-reduced-motion:no-preference){.room{transition:transform .12s}.room:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><img alt="Logo Universitas Muhammadiyah Bandung" src="data:image/png;base64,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"></div>
+<div><h1>Ruang KelasMU</h1><p>Lihat ruang yang kosong dan terisi, lalu booking.</p></div>
+</header>
+<main>
+<div class="bar">
+<label>Hari<select id="day"></select></label>
+<label>Dari jam<input id="from" type="text" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off" style="width:96px"></label>
+<label>Sampai jam<input id="to" type="text" inputmode="numeric" maxlength="5" placeholder="24:00" autocomplete="off" style="width:96px"></label>
+<button class="ghost" id="now" type="button">Hari ini, seharian</button>
+
+</div>
+<div class="chips" id="chips" role="group" aria-label="Pilih lantai"></div>
+<div class="live" id="live"></div>
+<div class="sum" aria-live="polite"><span class="f" id="nf"></span><span class="p" id="np"></span><span class="b" id="nb"></span></div>
+<div id="list"></div>
+<h2>Daftar booking</h2>
+<div class="my" id="my"></div>
+</main>
+<footer id="foot"></footer>
+
+<div class="ov" id="ov">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<h3 id="mt"></h3>
+<div id="info" class="empty" style="padding:0"></div>
+<label>Nama<input id="bn" maxlength="60" autocomplete="name"></label>
+<label>Keperluan<input id="bk" maxlength="80" placeholder="Contoh: belajar kelompok"></label>
+<label>Hari<select id="bd"></select></label>
+<div class="row"><label>Mulai<input id="bs" type="text" inputmode="numeric" maxlength="5" placeholder="08:00" autocomplete="off"></label><label>Selesai<input id="be" type="text" inputmode="numeric" maxlength="5" placeholder="10:00" autocomplete="off"></label></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="acts"><button class="ghost" id="cancel" type="button">Tutup</button><button id="save" type="button">Booking ruang</button></div>
+</div>
+</div>
+
+<script>
+const ROOMS=[{"r":"RKB. 01.01","f":1,"s":[]},{"r":"RKB. 01.02","f":1,"s":[]},{"r":"RKB. 01.03","f":1,"s":[]},{"r":"RKB. 01.04","f":1,"s":[]},{"r":"RKB. 01.05","f":1,"s":[]},{"r":"RKB. 01.06","f":1,"s":[]},{"r":"RKB. 01.07","f":1,"s":[]},{"r":"RKB. 01.08","f":1,"s":[]},{"r":"RKB. 02.01","f":2,"s":[]},{"r":"RKB. 02.02","f":2,"s":[]},{"r":"RKB. 02.03","f":2,"s":[]},{"r":"RKB. 02.04","f":2,"s":[{"d":"RABU","m":"TEKNOPRENEUR COMMUNICATION","l":"Naditha Rizkya Hantoro","t":"14:30 - 16:20","k":"Humas 24B"}]},{"r":"RKB. 02.05","f":2,"s":[]},{"r":"RKB. 02.06","f":2,"s":[]},{"r":"RKB. 02.07","f":2,"s":[]},{"r":"RKB. 02.08","f":2,"s":[]},{"r":"RKB. 02.09","f":2,"s":[]},{"r":"RKB. 02.10","f":2,"s":[]},{"r":"RKB. 02.11","f":2,"s":[]},{"r":"RKB. 02.12","f":2,"s":[]},{"r":"RKB. 03.01","f":3,"s":[]},{"r":"RKB. 03.02","f":3,"s":[]},{"r":"RKB. 03.03","f":3,"s":[]},{"r":"RKB. 03.04","f":3,"s":[]},{"r":"RKB. 03.05","f":3,"s":[]},{"r":"RKB. 03.06","f":3,"s":[]},{"r":"RKB. 03.07","f":3,"s":[]},{"r":"RKB. 03.08","f":3,"s":[]},{"r":"RKB. 03.09","f":3,"s":[]},{"r":"RKB. 03.10","f":3,"s":[]},{"r":"RKB. 03.11","f":3,"s":[]},{"r":"RKB. 03.12","f":3,"s":[]},{"r":"RKB. 04.01","f":4,"s":[]},{"r":"RKB. 04.02","f":4,"s":[]},{"r":"RKB. 04.03","f":4,"s":[]},{"r":"RKB. 04.04","f":4,"s":[]},{"r":"RKB. 04.05","f":4,"s":[]},{"r":"RKB. 04.06","f":4,"s":[]},{"r":"RKB. 04.07","f":4,"s":[]},{"r":"RKB. 04.08","f":4,"s":[]},{"r":"RKB. 04.09","f":4,"s":[]},{"r":"RKB. 04.10","f":4,"s":[]},{"r":"RKB. 04.11","f":4,"s":[]},{"r":"RKB. 04.12","f":4,"s":[]},{"r":"RKB. 05.01","f":5,"s":[]},{"r":"RKB. 05.02","f":5,"s":[]},{"r":"RKB. 05.03","f":5,"s":[]},{"r":"RKB. 05.04","f":5,"s":[]},{"r":"RKB. 05.05","f":5,"s":[]},{"r":"RKB. 05.06","f":5,"s":[]},{"r":"RKB. 05.07","f":5,"s":[]},{"r":"RKB. 05.08","f":5,"s":[]},{"r":"RKB. 05.09","f":5,"s":[]},{"r":"RKB. 05.10","f":5,"s":[]},{"r":"RKB. 05.11","f":5,"s":[]},{"r":"RKB. 05.12","f":5,"s":[{"d":"SELASA","m":"HUBUNGAN MEDIA","l":"Resti Ernawati S.Sos.,M.Ikom","t":"07:30 - 10:00","k":"Humas 24B"},{"d":"SELASA","m":"BRANDING PR & CAMPAIGN","l":"Vera Martikasari","t":"10:10 - 12:20","k":"Humas 24B"}]},{"r":"RKB. 06.01","f":6,"s":[]},{"r":"RKB. 06.02","f":6,"s":[]},{"r":"RKB. 06.03","f":6,"s":[{"d":"KAMIS","m":"KETERAMPILAN BERBICARA DI DEPAN UMUM & PRESENTASI","l":"Naditha Rizkya Hantoro","t":"07:30 - 10:50","k":"Humas 24B"}]},{"r":"RKB. 06.04","f":6,"s":[]},{"r":"RKB. 06.05","f":6,"s":[]},{"r":"RKB. 06.06","f":6,"s":[]},{"r":"RKB. 06.07","f":6,"s":[]},{"r":"RKB. 06.08","f":6,"s":[]},{"r":"RKB. 06.09","f":6,"s":[]},{"r":"RKB. 06.10","f":6,"s":[]},{"r":"RKB. 06.11","f":6,"s":[{"d":"RABU","m":"PR PENULISAN KREATIF","l":"Resti Ernawati S.Sos.,M.Ikom","t":"10:30 - 13:50","k":"Humas 24B"},{"d":"KAMIS","m":"AIK 3","l":"Dr. Ahmad Rifai M.Ag.","t":"11:00 - 13:10","k":"Humas 24B"}]},{"r":"RKB. 06.12","f":6,"s":[]}];
+const DAYS=["SENIN","SELASA","RABU","KAMIS","JUMAT","SABTU","MINGGU"];
+const $=id=>document.getElementById(id);
+const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
+const toMin=t=>{const p=t.split(":");return +p[0]*60+ +p[1]};
+const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
+const LS="um-bookings";
+let bookings=[],db=null,uid="",shared=false;
+try{bookings=JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){bookings=[]}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(bookings))}catch(e){}}
+function setFoot(){$("foot").textContent=shared?"Booking dibagikan ke semua pengguna web ini dan muncul langsung.":"Booking tersimpan di browser ini saja. Buka lewat link yang dibagikan agar bisa dilihat pengguna lain."}
+(async()=>{try{
+if(typeof claude==="undefined")return;
+const u=await claude.use("user");if(u)uid=await u.id();
+const d=await claude.use("db");if(!d)return;db=d;
+db.collection("bookings").onSnapshot(s=>{shared=true;bookings=s.docs.map(x=>({id:x.id,...x.data()}));setFoot();render()},()=>{shared=false;setFoot()});
+}catch(e){}})();
+
+let floor=0,curRoom=null;
+$("day").innerHTML=$("bd").innerHTML=DAYS.map(d=>`<option value="${d}">${cap(d)}</option>`).join("");
+let follow=true;
+function nowInfo(){const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));return{day:DAYS[(n.getDay()+6)%7],m:n.getHours()*60+n.getMinutes()}}
+function liveRow(r,day,nw){if(day!==nw.day)return"";
+const sl=slots(r,day),cur=sl.find(x=>nw.m>=x.a&&nw.m<x.b);
+const nx=cur?sl.find(x=>x!==cur&&x.a>=cur.b):sl.find(x=>x.a>nw.m);let t;
+if(cur)t=`Sekarang terisi sampai ${fmt(cur.b)}`+(nx?(nx.a===cur.b?`, lanjut ${esc(nx.label)}`:`, lalu kosong sampai ${fmt(nx.a)}`):", lalu kosong");
+else t="Sekarang kosong"+(nx?` sampai ${fmt(nx.a)}`:" sepanjang sisa hari");
+return `<span class="lv ${cur?"b":"f"}">${t}</span>`}
+function updLive(){const n=nowInfo();let k=0;ROOMS.forEach(r=>{if(!slots(r,n.day).some(x=>n.m>=x.a&&n.m<x.b))k++});
+$("live").innerHTML=`<span class="dot"></span>Sekarang ${cap(n.day)} ${fmt(n.m)} WIB · ${k} dari ${ROOMS.length} ruang kosong · diperbarui otomatis`}
+function tick(){const n=nowInfo();if(follow&&$("day").value!==n.day)$("day").value=n.day;render()}
+function norm(v){v=String(v).trim().replace(/[.,;]/g,":");let h,m,x=v.match(/^(\d{1,2}):(\d{1,2})$/);
+if(x){h=+x[1];m=+x[2]}else if(x=v.match(/^(\d{1,2})$/)){h=+x[1];m=0}else if(x=v.match(/^(\d{1,2})(\d{2})$/)){h=+x[1];m=+x[2]}else return null;
+if(m>59||h>24||(h===24&&m>0))return null;return fmt(h*60+m)}
+function setNow(){const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+$("day").value=DAYS[(n.getDay()+6)%7];$("from").value="00:00";$("to").value="24:00";follow=true;render()}
+const floors=[...new Set(ROOMS.map(r=>r.f))];
+$("chips").innerHTML=[0,...floors].map(f=>`<button type="button" class="chip" data-f="${f}" aria-pressed="${f===0}">${f?"Lantai "+f:"Semua lantai"}</button>`).join("");
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;floor=+b.dataset.f;
+document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
+
+function slots(room,day){
+const out=[];
+room.s.filter(s=>s.d===day).forEach(s=>{const[a,b]=s.t.split("-").map(x=>toMin(x.trim()));out.push({a,b,label:s.m,sub:s.l})});
+bookings.filter(k=>k.room===room.r&&k.day===day).forEach(k=>out.push({a:toMin(k.start),b:toMin(k.end),label:"Booking: "+k.purpose,sub:k.name}));
+return out.sort((x,y)=>x.a-y.a)}
+function check(r,day,a,b){
+const sl=slots(r,day).filter(x=>x.a<b&&x.b>a),free=[];let p=a;
+sl.forEach(x=>{if(x.a>p)free.push([p,x.a]);p=Math.max(p,x.b)});if(p<b)free.push([p,b]);
+return{sl,free,state:!sl.length?"free":(free.length?"part":"busy")}}
+
+function render(){updLive();
+const day=$("day").value,fa=norm($("from").value),fb=norm($("to").value),a=fa?toMin(fa):NaN,b=fb?toMin(fb):NaN;
+let nf=0,np=0,nb=0,html="",nw=nowInfo();
+if(!fa||!fb||b<=a){$("list").innerHTML=`<p class="empty">${!fa||!fb?'Tulis jam dengan format 24 jam, contoh 08:30.':'Jam "Sampai" harus setelah jam "Dari".'}</p>`;$("nf").textContent=$("np").textContent=$("nb").textContent="";renderMy();return}
+(floor?[floor]:floors).forEach(f=>{
+let cards="";
+ROOMS.filter(r=>r.f===f).forEach(r=>{
+const c=check(r,day,a,b);
+c.state==="free"?nf++:c.state==="part"?np++:nb++;
+
+const tag={free:"Kosong",part:"Terisi sebagian",busy:"Terisi"}[c.state];
+const note=c.state==="free"?`Kosong ${fmt(a)}–${fmt(b)}`
+:(c.state==="part"?`Kosong ${c.free.map(x=>fmt(x[0])+"–"+fmt(x[1])).join(", ")}<br>`:"")+c.sl.map(x=>`${esc(x.label)} ${fmt(x.a)}–${fmt(x.b)}`).join("<br>");
+cards+=`<button type="button" class="room ${c.state}" data-r="${esc(r.r)}"><b>${esc(r.r)}</b><span class="tag">${tag}</span><small>${note}</small>${liveRow(r,day,nw)}</button>`});
+if(cards)html+=`<h2>Lantai ${f}</h2><div class="grid">${cards}</div>`});
+$("list").innerHTML=html||'<p class="empty">Tidak ada ruangan yang kosong di rentang jam ini.</p>';
+$("nf").textContent=nf+" kosong";$("np").textContent=np+" terisi sebagian";$("nb").textContent=nb+" terisi";
+renderMy()}
+
+function renderMy(){
+const ord=[...bookings].sort((x,y)=>DAYS.indexOf(x.day)-DAYS.indexOf(y.day)||x.start.localeCompare(y.start));
+$("my").innerHTML=ord.length?ord.map(k=>{const mine=!shared||(uid&&k.uid===uid);
+return `<div><span><b>${esc(k.room)}</b> · ${cap(esc(k.day))} ${esc(k.start)}–${esc(k.end)}<br><small style="color:var(--muted)">${esc(k.purpose)} · oleh ${esc(k.name)}</small></span>${mine?`<button class="ghost" type="button" data-id="${esc(String(k.id))}">Batalkan</button>`:""}</div>`}).join(""):'<p class="empty">Belum ada booking. Pilih ruang yang kosong untuk mulai.</p>'}
+$("my").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;
+if(shared){try{await db.doc("bookings/"+id).delete()}catch(x){}}
+else{bookings=bookings.filter(k=>String(k.id)!==id);persist();render()}};
+
+$("list").onclick=e=>{const b=e.target.closest(".room");if(!b)return;
+curRoom=ROOMS.find(r=>r.r===b.dataset.r);
+$("mt").textContent="Booking "+curRoom.r+" (Lantai "+curRoom.f+")";
+$("bd").value=$("day").value;const whole=$("from").value==="00:00"&&$("to").value==="24:00";$("bs").value=whole?"08:00":$("from").value;$("be").value=whole?"10:00":$("to").value;
+$("bn").value="";$("bk").value="";$("msg").textContent="";$("msg").className="msg";
+fillInfo();$("ov").classList.add("on");$("bn").focus()};
+function fillInfo(){
+const sl=slots(curRoom,$("bd").value);
+$("info").innerHTML=sl.length?"Sudah terisi: "+sl.map(x=>`${fmt(x.a)}–${fmt(x.b)}`).join(", "):"Belum ada jadwal di hari ini."}
+$("bd").onchange=fillInfo;
+const close=()=>$("ov").classList.remove("on");
+$("cancel").onclick=close;$("ov").onclick=e=>{if(e.target===$("ov"))close()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+$("save").onclick=async()=>{
+const m=$("msg");m.className="msg";
+const name=$("bn").value.trim(),purpose=$("bk").value.trim(),day=$("bd").value,s=norm($("bs").value),en=norm($("be").value);
+if(!name||!purpose){m.textContent="Isi nama dan keperluan dulu ya.";return}
+if(!s||!en||toMin(en)<=toMin(s)){m.textContent="Tulis jam format 24 jam (contoh 08:30), dan jam selesai harus setelah jam mulai.";return}
+const clash=slots(curRoom,day).find(x=>toMin(s)<x.b&&toMin(en)>x.a);
+if(clash){m.textContent=`Bentrok dengan ${clash.label} (${fmt(clash.a)}–${fmt(clash.b)}). Pilih jam lain.`;return}
+const rec={room:curRoom.r,day,start:s,end:en,name,purpose,uid};
+if(shared){try{await db.collection("bookings").add(rec)}catch(x){m.textContent="Booking belum bisa disimpan. Kamu mungkin belum punya izin menulis di web ini.";return}}
+else{rec.id="l"+Date.now();bookings.push(rec);persist();render()}
+m.className="msg ok";m.textContent="Berhasil dibooking!";setTimeout(close,900)};
+
+$("day").onchange=()=>{follow=false;render()};["from","to","bs","be"].forEach(id=>$(id).addEventListener("change",()=>{const n=norm($(id).value);if(n)$(id).value=n;if(id==="from"||id==="to")render()}));$("now").onclick=setNow;
+setFoot();setNow();setInterval(tick,15000);
+</script>
+</body>
+</html>
