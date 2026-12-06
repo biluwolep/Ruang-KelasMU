@@ -90,6 +90,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const ROOMS=[{"r":"RKB. 01.01","f":1,"s":[]},{"r":"RKB. 01.02","f":1,"s":[]},{"r":"RKB. 01.03","f":1,"s":[]},{"r":"RKB. 01.04","f":1,"s":[]},{"r":"RKB. 01.05","f":1,"s":[]},{"r":"RKB. 01.06","f":1,"s":[]},{"r":"RKB. 01.07","f":1,"s":[]},{"r":"RKB. 01.08","f":1,"s":[]},{"r":"RKB. 02.01","f":2,"s":[]},{"r":"RKB. 02.02","f":2,"s":[]},{"r":"RKB. 02.03","f":2,"s":[]},{"r":"RKB. 02.04","f":2,"s":[{"d":"RABU","m":"TEKNOPRENEUR COMMUNICATION","l":"Naditha Rizkya Hantoro","t":"14:30 - 16:20","k":"Humas 24B"}]},{"r":"RKB. 02.05","f":2,"s":[]},{"r":"RKB. 02.06","f":2,"s":[]},{"r":"RKB. 02.07","f":2,"s":[]},{"r":"RKB. 02.08","f":2,"s":[]},{"r":"RKB. 02.09","f":2,"s":[]},{"r":"RKB. 02.10","f":2,"s":[]},{"r":"RKB. 02.11","f":2,"s":[]},{"r":"RKB. 02.12","f":2,"s":[]},{"r":"RKB. 03.01","f":3,"s":[]},{"r":"RKB. 03.02","f":3,"s":[]},{"r":"RKB. 03.03","f":3,"s":[]},{"r":"RKB. 03.04","f":3,"s":[]},{"r":"RKB. 03.05","f":3,"s":[]},{"r":"RKB. 03.06","f":3,"s":[]},{"r":"RKB. 03.07","f":3,"s":[]},{"r":"RKB. 03.08","f":3,"s":[]},{"r":"RKB. 03.09","f":3,"s":[]},{"r":"RKB. 03.10","f":3,"s":[]},{"r":"RKB. 03.11","f":3,"s":[]},{"r":"RKB. 03.12","f":3,"s":[]},{"r":"RKB. 04.01","f":4,"s":[]},{"r":"RKB. 04.02","f":4,"s":[]},{"r":"RKB. 04.03","f":4,"s":[]},{"r":"RKB. 04.04","f":4,"s":[]},{"r":"RKB. 04.05","f":4,"s":[]},{"r":"RKB. 04.06","f":4,"s":[]},{"r":"RKB. 04.07","f":4,"s":[]},{"r":"RKB. 04.08","f":4,"s":[]},{"r":"RKB. 04.09","f":4,"s":[]},{"r":"RKB. 04.10","f":4,"s":[]},{"r":"RKB. 04.11","f":4,"s":[]},{"r":"RKB. 04.12","f":4,"s":[]},{"r":"RKB. 05.01","f":5,"s":[]},{"r":"RKB. 05.02","f":5,"s":[]},{"r":"RKB. 05.03","f":5,"s":[]},{"r":"RKB. 05.04","f":5,"s":[]},{"r":"RKB. 05.05","f":5,"s":[]},{"r":"RKB. 05.06","f":5,"s":[]},{"r":"RKB. 05.07","f":5,"s":[]},{"r":"RKB. 05.08","f":5,"s":[]},{"r":"RKB. 05.09","f":5,"s":[]},{"r":"RKB. 05.10","f":5,"s":[]},{"r":"RKB. 05.11","f":5,"s":[]},{"r":"RKB. 05.12","f":5,"s":[{"d":"SELASA","m":"HUBUNGAN MEDIA","l":"Resti Ernawati S.Sos.,M.Ikom","t":"07:30 - 10:00","k":"Humas 24B"},{"d":"SELASA","m":"BRANDING PR & CAMPAIGN","l":"Vera Martikasari","t":"10:10 - 12:20","k":"Humas 24B"}]},{"r":"RKB. 06.01","f":6,"s":[]},{"r":"RKB. 06.02","f":6,"s":[]},{"r":"RKB. 06.03","f":6,"s":[{"d":"KAMIS","m":"KETERAMPILAN BERBICARA DI DEPAN UMUM & PRESENTASI","l":"Naditha Rizkya Hantoro","t":"07:30 - 10:50","k":"Humas 24B"}]},{"r":"RKB. 06.04","f":6,"s":[]},{"r":"RKB. 06.05","f":6,"s":[]},{"r":"RKB. 06.06","f":6,"s":[]},{"r":"RKB. 06.07","f":6,"s":[]},{"r":"RKB. 06.08","f":6,"s":[]},{"r":"RKB. 06.09","f":6,"s":[]},{"r":"RKB. 06.10","f":6,"s":[]},{"r":"RKB. 06.11","f":6,"s":[{"d":"RABU","m":"PR PENULISAN KREATIF","l":"Resti Ernawati S.Sos.,M.Ikom","t":"10:30 - 13:50","k":"Humas 24B"},{"d":"KAMIS","m":"AIK 3","l":"Dr. Ahmad Rifai M.Ag.","t":"11:00 - 13:10","k":"Humas 24B"}]},{"r":"RKB. 06.12","f":6,"s":[]}];
 const DAYS=["SENIN","SELASA","RABU","KAMIS","JUMAT","SABTU","MINGGU"];
@@ -102,11 +104,12 @@ const LS="um-bookings";
 let bookings=[],db=null,uid="",shared=false;
 try{bookings=JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){bookings=[]}
 function persist(){try{localStorage.setItem(LS,JSON.stringify(bookings))}catch(e){}}
-function setFoot(){$("foot").textContent=shared?"Booking dibagikan ke semua pengguna web ini dan muncul langsung.":"Booking tersimpan di browser ini saja. Buka lewat link yang dibagikan agar bisa dilihat pengguna lain."}
-(async()=>{try{
-if(typeof claude==="undefined")return;
-const u=await claude.use("user");if(u)uid=await u.id();
-const d=await claude.use("db");if(!d)return;db=d;
+function setFoot(){$("foot").textContent=shared?"Booking dibagikan ke semua pengguna web ini dan muncul langsung.":"Database belum tersambung, jadi booking hanya tersimpan di browser ini."}
+const FIREBASE_CONFIG={apiKey:"AIzaSyA7no0cz4sBCNy7Jf2KF6lbuKRQFTqmP1c",authDomain:"ruang-kelasmu-beta.firebaseapp.com",projectId:"ruang-kelasmu-beta",storageBucket:"ruang-kelasmu-beta.firebasestorage.app",messagingSenderId:"397238873096",appId:"1:397238873096:web:a20beee3b3b7e2c2d935bd"};
+try{uid=localStorage.getItem("um-uid")||"";if(!uid){uid="u"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("um-uid",uid)}}catch(e){uid="u"+Math.random().toString(36).slice(2)}
+(function(){try{
+if(typeof firebase==="undefined"||!FIREBASE_CONFIG.projectId)return;
+firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();
 db.collection("bookings").onSnapshot(s=>{shared=true;bookings=s.docs.map(x=>({id:x.id,...x.data()}));setFoot();render()},()=>{shared=false;setFoot()});
 }catch(e){}})();
 
